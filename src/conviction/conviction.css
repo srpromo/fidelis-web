@@ -5,3 +5,6 @@
 .conviction .conviction-step{color:#a6a69e}.conviction .current .conviction-step{color:#d3bd86}.conviction .progress-circle{border-color:#4d493d}.conviction .current .progress-circle{border-color:#c5a45a}.conviction .current .progress-circle i{background:#c5a45a}
 
 .mvp-return{position:fixed;z-index:250;top:.6rem;right:1rem;background:#111;color:#cdb681;border:1px solid #4c4534;padding:.5rem}
+
+/* Keep stage labels clear of legacy rail connectors at narrow widths. */
+.conviction .conviction-step{flex-direction:column;font-size:.65rem}.conviction .progression-rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.3rem}.conviction .progression-rail>div:after{display:none}
