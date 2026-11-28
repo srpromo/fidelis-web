@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen, fireEvent, act } from '@testing-library/react';
-import App from '../App';
+import {LegacyDemoApp as App} from '../App';
 import { createRun, reducer, claimRun, nextStageAccess, policy, participants, type Action } from '../state/research';
 import { expressionQuestions } from '../components/ExpressionStrategy';
 import type { ResearchRun } from '../types';

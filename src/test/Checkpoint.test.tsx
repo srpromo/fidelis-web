@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import App from '../App';
+import {LegacyDemoApp as App} from '../App';
 Element.prototype.scrollIntoView = vi.fn();
 import { initialCheckpoint, checkpointReducer, localAssistant } from '../checkpoint/research';
 async function send(text: string) { fireEvent.change(screen.getByRole('textbox'), { target: { value: text } }); fireEvent.click(screen.getByRole('button', { name: /Begin thesis conversation|Send reply/ })); await waitFor(() => expect(screen.getByText(text, { exact: true, selector: '.chat-message p' })).toBeInTheDocument()); }

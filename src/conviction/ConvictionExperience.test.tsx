@@ -1,0 +1,10 @@
+import {render,screen,cleanup} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import {afterEach,describe,it,expect,vi} from 'vitest';
+import {ConvictionExperience} from './ConvictionExperience';
+afterEach(()=>{cleanup();vi.unstubAllGlobals()});
+describe('Conviction MVP',()=>{
+ it('makes no public requests and hands an explicit objective to the private app',async()=>{const fetcher=vi.fn();vi.stubGlobal('fetch',fetcher);render(<ConvictionExperience/>);await userEvent.type(screen.getByLabelText('Your observation'),'A synthetic view of index earnings');await userEvent.click(screen.getByRole('button',{name:'Compare both'}));const link=screen.getByRole('link',{name:'Continue to private research →'});expect(link).toHaveAttribute('rel','noreferrer');const url=new URL(link.getAttribute('href')!);expect(url.hostname).toBe('scotts-macbook-air.tailf03a0f.ts.net');expect(url.search).toBe('');expect(JSON.parse(decodeURIComponent(url.hash.slice(11))).symbols).toEqual(['SPY','QQQ']);expect(fetcher).not.toHaveBeenCalled()});
+ it('never silently substitutes a supported mode for Recovery',async()=>{render(<ConvictionExperience/>);await userEvent.click(screen.getByRole('button',{name:'Recovery'}));expect(screen.getByRole('status')).toHaveTextContent('not implemented');expect(screen.getByRole('link',{name:'Continue to private research →'})).toHaveAttribute('aria-disabled','true')});
+ it('requires consent before any private analysis POST',async()=>{const fetcher=vi.fn(async(..._args:unknown[])=>({ok:true,json:async()=>({csrf:'fixture',runs:[]})}));vi.stubGlobal('fetch',fetcher);render(<ConvictionExperience privateMode/>);await userEvent.type(screen.getByLabelText('Your observation'),'SYNTHETIC expectation for the index');await userEvent.click(screen.getByRole('button',{name:'Begin Forge'}));expect(screen.getByRole('dialog')).toBeInTheDocument();expect(screen.getByRole('button',{name:'Confirm & proceed'})).toBeDisabled();expect(fetcher.mock.calls.every(c=>c.length===1)).toBe(true)});
+});

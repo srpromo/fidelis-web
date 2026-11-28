@@ -1,3 +1,4 @@
+import {ConvictionExperience} from './conviction/ConvictionExperience';
 import {MemberShell} from './member/MemberShell';
 import {ThesisDrawer} from './discovery/ThesisDrawer';
 import {ResultExperience} from './result/ResultExperience';
@@ -14,7 +15,7 @@ import { useReducer, useState, useEffect } from 'react';
 import { checkpointReducer, initialCheckpoint, localAssistant } from './checkpoint/research';
 import { ThesisChat, FinalThesis } from './checkpoint/ThesisChat';
 import { ResearchHeader, ProgressionRail, type ViewedStage } from './checkpoint/ResearchCanvas';
-export default function App() {
+export function LegacyDemoApp() {
     const [run, dispatch] = useReducer(checkpointReducer, undefined, initialCheckpoint);
     const [busy, setBusy] = useState(false);
     const [expandedStage,setExpandedStage]=useState<ViewedStage|null>(null);
@@ -87,3 +88,5 @@ export default function App() {
  </main>
     </div></MemberShell>;
 }
+
+export default function App(){const [demo,setDemo]=useState(false);const [shellRun]=useState(initialCheckpoint);return demo?<><button className="mvp-return" onClick={()=>setDemo(false)}>SPY / QQQ · Calibrate</button><LegacyDemoApp/></>:<MemberShell active={false} run={shellRun}><div className="checkpoint conviction-public"><ResearchHeader locked={false} started={false}/><main id="continuous-canvas" className="continuous-canvas" tabIndex={-1}><ConvictionExperience onLegacy={()=>setDemo(true)}/></main></div></MemberShell>}

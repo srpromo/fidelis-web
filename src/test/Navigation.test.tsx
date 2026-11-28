@@ -1,7 +1,7 @@
 import {render,screen,fireEvent,waitFor,within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {it,expect,vi} from 'vitest';
-import App from '../App';
+import {LegacyDemoApp as App} from '../App';
 it('navigates saved stages without restarting Discovery, preserves exclusions before entering Wash 1',async()=>{
  const fetch=vi.spyOn(globalThis,'fetch');
  const scroll=vi.fn();Element.prototype.scrollIntoView=scroll;

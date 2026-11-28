@@ -1,6 +1,6 @@
 import {describe,it,expect,vi} from 'vitest';
 import {render,screen,fireEvent,within} from '@testing-library/react';
-import App from '../App';
+import {LegacyDemoApp as App} from '../App';
 import {initialMember,memberReducer,sampleResearch,you,leaderboard,cohort} from '../member/model';
 Element.prototype.scrollIntoView=vi.fn();
 describe('session-only member boundaries',()=>{

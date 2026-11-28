@@ -7,7 +7,7 @@ import {discoveryEvents} from '../discovery/fixtures';
 import {wash1Events,wash1Fixtures} from '../wash1/fixtures';
 import {wash1Count} from '../wash1/model';
 import {Wash1Experience} from '../wash1/Wash1Experience';
-import App from '../App';
+import {LegacyDemoApp as App} from '../App';
 async function discovery(){let r=initialCheckpoint();const response=await localAssistant.respond({message:'AI infrastructure',thesis:null});r=checkpointReducer(r,{type:'REPLY',input:'AI infrastructure',response});r=checkpointReducer(r,{type:'LOCK'});return discoveryEvents.reduce((r,event)=>checkpointReducer(r,{type:'DISCOVERY_EVENT',event}),r)}
 const finish=(r:CheckpointRun)=>wash1Events.reduce((r,_,index)=>checkpointReducer(r,{type:'WASH1_EVENT',index}),r);
 function Harness({initial}:{initial:CheckpointRun}){const [run,dispatch]=useReducer(checkpointReducer,initial);return <Wash1Experience run={run} dispatch={dispatch}/>}

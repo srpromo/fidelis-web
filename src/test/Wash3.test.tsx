@@ -2,7 +2,7 @@ import {useReducer} from 'react';
 import {describe,it,expect,vi,afterEach} from 'vitest';
 import {render,screen,within,fireEvent,act,waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import App from '../App';
+import {LegacyDemoApp as App} from '../App';
 import {initialCheckpoint,checkpointReducer,localAssistant,type CheckpointRun} from '../checkpoint/research';
 import {discoveryEvents} from '../discovery/fixtures';
 import {wash1Events} from '../wash1/fixtures';

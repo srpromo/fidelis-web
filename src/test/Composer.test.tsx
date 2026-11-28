@@ -2,7 +2,7 @@ import {render,screen,fireEvent,waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {describe,it,expect,vi} from 'vitest';
 import {ThesisChat} from '../checkpoint/ThesisChat';
-import App from '../App';
+import {LegacyDemoApp as App} from '../App';
 function setup(){const send=vi.fn();render(<ThesisChat messages={[]} onSend={send} busy={false} locked={false}/>);return send}
 describe('Thesis composer keyboard',()=>{
  it('Enter sends trimmed input without adding a newline and retains focus',async()=>{const send=setup();const box=screen.getByRole('textbox');await userEvent.type(box,'  Power and cooling  {Enter}');expect(send).toHaveBeenCalledExactlyOnceWith('Power and cooling');expect(box).toHaveValue('');expect(box).toHaveFocus()});
