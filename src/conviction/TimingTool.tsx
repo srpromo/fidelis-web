@@ -4,7 +4,7 @@ export function TimingTool({snapshot,selected,initialDate,disabled,onCommit}:{sn
  const [index,setIndex]=useState(0);
  useEffect(()=>{setIndex(Math.max(0,snapshot.points.findIndex(p=>p.date===(selected??initialDate))))},[snapshot.output_sha256,selected,initialDate]);
  const point=snapshot.points[index];if(!point)return <p>No supported timing points in this snapshot.</p>;
- const symbols=Object.keys(point.values),colors=['#cbb581','#8caab5'];
+ const symbols=Object.keys(point.values),colors=['#7892ff','#b7bece'];
  const x=(i:number)=>50+(snapshot.points[i].days-snapshot.points[0].days)*600/Math.max(1,snapshot.points.at(-1)!.days-snapshot.points[0].days),y=(p:number)=>190-p*150;
  return <section className="timing-tool" aria-label="Underlying time comparison"><span className="overline">First finding · explore time</span><h2>What changes if you allow more time?</h2><p>{snapshot.event_definition}</p>
  <svg viewBox="0 0 700 240" role="img" aria-label="Estimated terminal directional probability across supported dates"><line x1="50" x2="650" y1="190" y2="190" stroke="#555"/>{[0,.5,1].map(p=><g key={p}><line x1="50" x2="650" y1={y(p)} y2={y(p)} stroke="#262626"/><text x="5" y={y(p)+4}>{p*100}%</text></g>)}{symbols.map((s,j)=><g key={s}><polyline fill="none" stroke={colors[j]} strokeWidth="2" points={snapshot.points.map((p,i)=>`${x(i)},${y(p.values[s].probability)}`).join(' ')}/><circle cx={x(index)} cy={y(point.values[s].probability)} r="5" fill={colors[j]}/></g>)}<line x1={x(index)} x2={x(index)} y1="30" y2="195" stroke="#a5a198" strokeDasharray="3 5"/><text x="50" y="225">{snapshot.points[0].date}</text><text x="650" y="225" textAnchor="end">{snapshot.points.at(-1)!.date}</text></svg>
