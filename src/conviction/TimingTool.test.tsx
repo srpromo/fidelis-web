@@ -1,0 +1,6 @@
+import {render,screen,fireEvent,cleanup} from '@testing-library/react';
+import {afterEach,it,expect,vi} from 'vitest';
+import {TimingTool,type TimingSnapshot} from './TimingTool';
+afterEach(cleanup);
+const snapshot:TimingSnapshot={type:'T02',version:1,snapshot_at:'2026-11-28',input_sha256:'fixture-input',output_sha256:'fixture-output',event_definition:'Underlying above reference at date; not option profit.',basis:'Synthetic test',points:[30,60].map((days,i)=>({date:['2026-12-28','2027-01-27'][i],days,values:{SPY:{reference_price:100,probability:.5+i*.1,p10:90-i,p50:100+i,p90:110+i}}}))};
+it('previews locally, explicitly commits, and restores a saved selection',()=>{const commit=vi.fn(async()=>{});const {rerender}=render(<TimingTool snapshot={snapshot} disabled={false} onCommit={commit}/>);fireEvent.change(screen.getByRole('slider'),{target:{value:'1'}});expect(screen.getByRole('heading',{name:'SPY · 60.0% model estimate'})).toBeInTheDocument();expect(commit).not.toHaveBeenCalled();fireEvent.click(screen.getByRole('button',{name:'Save this timing · no provider calls'}));expect(commit).toHaveBeenCalledWith('2027-01-27');rerender(<TimingTool snapshot={snapshot} selected="2026-12-28" disabled={false} onCommit={commit}/>);expect(screen.getByRole('slider')).toHaveValue('0');expect(screen.getByRole('button')).toBeDisabled()});

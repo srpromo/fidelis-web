@@ -8,3 +8,7 @@
 
 /* Keep stage labels clear of legacy rail connectors at narrow widths. */
 .conviction .conviction-step{flex-direction:column;font-size:.65rem}.conviction .progression-rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.3rem}.conviction .progression-rail>div:after{display:none}
+
+.timing-tool svg{display:block;width:100%;max-height:300px;overflow:visible}.timing-tool svg text{fill:#aaa99f;font-size:12px}.timing-tool input[type=range]{accent-color:#cbb581;padding:.3rem 0;min-height:32px}.timing-selection{color:#d5bf8a!important}.timing-tool article{min-width:0}
+
+@media(max-width:700px){.timing-tool svg text{font-size:24px}}
