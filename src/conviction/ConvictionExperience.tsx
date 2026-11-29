@@ -1,5 +1,6 @@
 import {useEffect,useState,useRef} from 'react';
 import './conviction.css';
+import './navigation-theme.css';
 import {TimingTool,type TimingSnapshot} from './TimingTool';
 export type Objective={mode:string;symbols:string[];direction:string;observation:string;intent_version?:string;capital:number|null;max_loss:number|null;gain:number|null;days:number|null;fee_per_contract:number|null;context_requested:boolean};
 const initial:Objective={mode:'Conviction',symbols:['SPY'],direction:'up',observation:'',intent_version:'3.1',capital:null,max_loss:null,gain:null,days:null,fee_per_contract:null,context_requested:false};
