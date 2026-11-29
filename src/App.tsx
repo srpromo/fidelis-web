@@ -89,4 +89,4 @@ export function LegacyDemoApp() {
     </div></MemberShell>;
 }
 
-export default function App(){const [demo,setDemo]=useState(false);const [shellRun]=useState(initialCheckpoint);return demo?<><button className="mvp-return" onClick={()=>setDemo(false)}>SPY / QQQ · Calibrate</button><LegacyDemoApp/></>:<MemberShell active={false} run={shellRun}><div className="checkpoint conviction-public"><ResearchHeader locked={false} started={false}/><main id="continuous-canvas" className="continuous-canvas" tabIndex={-1}><ConvictionExperience onLegacy={()=>setDemo(true)}/></main></div></MemberShell>}
+export default function App(){const [demo,setDemo]=useState(false);const [shellRun]=useState(initialCheckpoint);return demo?<><button className="mvp-return" onClick={()=>setDemo(false)}>SPY / QQQ · Calibrate</button><LegacyDemoApp/></>:<MemberShell active={false} run={shellRun}><div className="checkpoint conviction-public"><main id="continuous-canvas" className="continuous-canvas" tabIndex={-1}><ConvictionExperience onLegacy={()=>setDemo(true)}/></main></div></MemberShell>}
