@@ -24,3 +24,6 @@
 
 /* Compact identity keeps the proposition on one line across available widths. */
 .fidelis-home .fidelis-home-identity{container-type:inline-size;margin-bottom:2.5rem}.fidelis-home .fidelis-home-identity img{width:clamp(140px,16.5vw,198px);margin-bottom:1rem}.fidelis-home .fidelis-home-identity h1{font-size:min(3rem,5.3cqw);white-space:nowrap;text-wrap:nowrap;max-width:none;margin-top:1rem}@media(max-width:700px){.fidelis-home .fidelis-home-identity{margin-bottom:1.6rem}.fidelis-home .fidelis-home-identity img{width:140px}}
+
+/* Light uppercase labels paired with restrained line icons. */
+.fidelis-home .fidelis-home-card{gap:.5rem}.fidelis-home .fidelis-home-card .home-card-label{font-size:clamp(1.2rem,1.9vw,1.6rem);font-weight:300;letter-spacing:.09em;line-height:1.2;text-transform:uppercase}.home-card-icon{width:25px;height:25px;flex-shrink:0}.fidelis-home .home-arrow{font-size:1rem;line-height:1}@media(max-width:700px){.fidelis-home .fidelis-home-card .home-card-label{font-size:1.4rem}.home-card-icon{width:21px;height:21px}}
